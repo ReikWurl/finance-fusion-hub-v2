@@ -1,0 +1,67 @@
+/*==================================================
+ICON SYSTEM
+==================================================*/
+
+.icon-box{
+
+    width:80px;
+
+    height:80px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    border-radius:20px;
+
+    background:linear-gradient(
+        135deg,
+        var(--green),
+        var(--navy)
+    );
+
+    color:#fff;
+
+    font-size:32px;
+
+    margin-bottom:25px;
+
+    transition:all .35s ease;
+
+    flex-shrink:0;
+
+}
+
+.icon-box:hover{
+
+    transform:translateY(-5px) rotate(-6deg);
+
+    box-shadow:0 15px 35px rgba(11,143,108,.30);
+
+}
+
+.icon-box i{
+
+    color:#fff;
+
+}
+/*==================================================
+ICON ANIMATION
+==================================================*/
+
+.icon-box{
+
+    transition:
+        transform .3s ease,
+        background .3s ease;
+
+}
+
+.card:hover .icon-box{
+
+    transform:rotate(-8deg) scale(1.08);
+
+}
+

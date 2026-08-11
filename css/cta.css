@@ -1,0 +1,124 @@
+/*==================================================
+CALL TO ACTION
+==================================================*/
+
+.cta{
+
+    background:#ffffff;
+
+}
+
+.cta-box{
+
+    background:linear-gradient(
+        135deg,
+        var(--navy),
+        var(--green)
+    );
+
+    border-radius:30px;
+
+    padding:70px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:60px;
+
+    color:#fff;
+
+    box-shadow:0 25px 60px rgba(0,0,0,.15);
+
+}
+
+.cta-content{
+
+    flex:1;
+
+}
+
+.cta-content h2{
+
+    color:#fff;
+
+    margin:20px 0;
+
+    font-size:2.6rem;
+
+}
+
+.cta-content p{
+
+    color:rgba(255,255,255,.90);
+
+    max-width:650px;
+
+}
+
+.cta .section-tag{
+
+    background:rgba(255,255,255,.15);
+
+    color:#fff;
+
+}
+
+.cta-buttons{
+
+    display:flex;
+
+    gap:20px;
+
+    flex-wrap:wrap;
+
+}
+
+.btn{
+
+    transition:
+        transform .3s ease,
+        box-shadow .3s ease,
+        background .3s ease;
+
+}
+
+.btn:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:0 12px 30px rgba(0,0,0,.18);
+
+}
+
+@media(max-width:992px){
+
+.cta-box{
+
+    flex-direction:column;
+
+    text-align:center;
+
+    padding:50px 35px;
+
+}
+
+.cta-buttons{
+
+    justify-content:center;
+
+}
+
+}
+
+@media(max-width:768px){
+
+.cta-content h2{
+
+    font-size:2rem;
+
+}
+
+}

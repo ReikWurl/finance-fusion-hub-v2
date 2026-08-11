@@ -1,0 +1,24 @@
+/*==========================================
+VARIABLES
+==========================================*/
+
+:root{
+
+--navy:#071A52;
+--green:#0B8F6C;
+--gold:#D4AF37;
+
+--white:#ffffff;
+--light:#f8fafc;
+--gray:#64748b;
+--dark:#1e293b;
+
+--container:1200px;
+
+--radius:18px;
+
+--shadow:0 15px 40px rgba(0,0,0,.08);
+
+--transition:.35s ease;
+
+}

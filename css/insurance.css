@@ -1,0 +1,475 @@
+/*==================================================
+INSURANCE PRODUCTS
+==================================================*/
+
+.insurance-products{
+    padding:110px 0;
+    background:#f8fbfd;
+}
+
+.insurance-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(340px,1fr));
+    gap:35px;
+    margin-top:70px;
+}
+
+.insurance-card{
+    background:#fff;
+    border-radius:24px;
+    overflow:hidden;
+    box-shadow:0 12px 40px rgba(0,0,0,.08);
+    transition:.4s ease;
+}
+
+.insurance-card:hover{
+    transform:translateY(-12px);
+    box-shadow:0 22px 55px rgba(0,0,0,.14);
+}
+
+.insurance-card img{
+    width:100%;
+    height:240px;
+    object-fit:cover;
+    display:block;
+}
+
+.insurance-content{
+    padding:35px;
+}
+
+.insurance-icon{
+    width:70px;
+    height:70px;
+    border-radius:18px;
+    background:linear-gradient(135deg,var(--green),var(--navy));
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:28px;
+    margin-bottom:25px;
+}
+
+.insurance-content h3{
+    color:var(--navy);
+    margin-bottom:15px;
+    font-size:1.6rem;
+}
+
+.insurance-content p{
+    color:#666;
+    line-height:1.8;
+    margin-bottom:25px;
+}
+
+.insurance-content ul{
+    list-style:none;
+    margin-bottom:30px;
+}
+
+.insurance-content ul li{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:10px 0;
+    border-bottom:1px solid #edf1f4;
+}
+
+.insurance-content ul li:last-child{
+    border-bottom:none;
+}
+
+.insurance-content ul li i{
+    color:var(--green);
+}
+
+.insurance-content .btn{
+    width:100%;
+    justify-content:center;
+}
+/*==================================================
+WHY CHOOSE US
+==================================================*/
+
+.insurance-why{
+    padding:110px 0;
+    background:#fff;
+}
+
+.why-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:35px;
+    margin-top:70px;
+}
+
+.why-card{
+    background:#fff;
+    padding:40px 35px;
+    border-radius:22px;
+    text-align:center;
+    box-shadow:0 12px 35px rgba(0,0,0,.08);
+    transition:.35s ease;
+}
+
+.why-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 22px 50px rgba(0,0,0,.12);
+}
+
+.why-icon{
+    width:80px;
+    height:80px;
+    margin:auto;
+    margin-bottom:25px;
+    border-radius:20px;
+    background:linear-gradient(135deg,var(--green),var(--navy));
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:32px;
+}
+
+.why-card h3{
+    margin-bottom:18px;
+    color:var(--navy);
+}
+
+.why-card p{
+    line-height:1.8;
+    color:#666;
+}
+
+@media(max-width:991px){
+
+.why-grid{
+    grid-template-columns:repeat(2,1fr);
+}
+
+}
+
+@media(max-width:768px){
+
+.why-grid{
+    grid-template-columns:1fr;
+}
+
+}
+/*==================================================
+INSURANCE PARTNERS
+==================================================*/
+
+.insurance-partners{
+    padding:110px 0;
+    background:#f8fbfd;
+}
+
+.partners-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:30px;
+    margin-top:70px;
+}
+
+.partner-card{
+    background:#fff;
+    border-radius:20px;
+    padding:35px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    height:150px;
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+    transition:.35s;
+}
+
+.partner-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 20px 45px rgba(0,0,0,.12);
+}
+
+.partner-card img{
+    max-width:150px;
+    max-height:70px;
+    width:auto;
+    height:auto;
+    filter:grayscale(100%);
+    opacity:.75;
+    transition:.35s;
+}
+
+.partner-card:hover img{
+    filter:grayscale(0);
+    opacity:1;
+    transform:scale(1.08);
+}
+
+@media(max-width:991px){
+
+.partners-grid{
+    grid-template-columns:repeat(2,1fr);
+}
+
+}
+
+@media(max-width:768px){
+
+.partners-grid{
+    grid-template-columns:1fr;
+}
+
+}
+/*==================================================
+INSURANCE PROCESS
+==================================================*/
+
+.insurance-process{
+    padding:110px 0;
+    background:#fff;
+}
+
+.insurance-process-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:30px;
+    margin-top:70px;
+}
+
+.insurance-process-card{
+    position:relative;
+    background:#fff;
+    border-radius:22px;
+    padding:45px 35px;
+    text-align:center;
+    box-shadow:0 12px 35px rgba(0,0,0,.08);
+    transition:all .35s ease;
+}
+
+.insurance-process-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 22px 50px rgba(0,0,0,.14);
+}
+
+.insurance-process-number{
+    position:absolute;
+    top:18px;
+    right:22px;
+    font-size:2.5rem;
+    font-weight:700;
+    color:rgba(10,35,66,.08);
+}
+
+.insurance-process-icon{
+    width:80px;
+    height:80px;
+    margin:0 auto 25px;
+    border-radius:20px;
+    background:linear-gradient(135deg,var(--green),var(--navy));
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:34px;
+}
+
+.insurance-process-card h3{
+    margin-bottom:18px;
+    color:var(--navy);
+}
+
+.insurance-process-card p{
+    color:#666;
+    line-height:1.8;
+}
+
+/* Responsive */
+
+@media (max-width:991px){
+
+    .insurance-process-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+}
+
+@media (max-width:768px){
+
+    .insurance-process-grid{
+        grid-template-columns:1fr;
+    }
+
+}
+/*==================================================
+INSURANCE CTA
+==================================================*/
+
+.insurance-cta{
+
+    padding:120px 0;
+
+    background:
+    linear-gradient(rgba(10,35,66,.88),
+    rgba(11,143,108,.88)),
+    url("../images/insurance/insurance-hero.jpg")
+    center/cover;
+
+    text-align:center;
+
+    color:#fff;
+
+}
+
+.insurance-cta-content{
+
+    max-width:850px;
+
+    margin:auto;
+
+}
+
+.insurance-cta h2{
+
+    font-size:3rem;
+
+    margin:25px 0;
+
+    color:#fff;
+
+}
+
+.insurance-cta p{
+
+    font-size:1.1rem;
+
+    line-height:1.9;
+
+    margin-bottom:40px;
+
+    opacity:.95;
+
+}
+
+.cta-buttons{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:20px;
+
+    flex-wrap:wrap;
+
+}
+
+.insurance-cta .btn-outline{
+
+    border:2px solid #fff;
+
+    color:#fff;
+
+    background:transparent;
+
+}
+
+.insurance-cta .btn-outline:hover{
+
+    background:#fff;
+
+    color:var(--navy);
+
+}
+/*==================================================
+INSURANCE FAQ
+==================================================*/
+
+.insurance-faq{
+
+    padding:110px 0;
+
+    background:#fff;
+
+}
+
+.faq-container{
+
+    max-width:900px;
+
+    margin:60px auto 0;
+
+}
+
+.faq-item{
+
+    margin-bottom:20px;
+
+    border-radius:18px;
+
+    overflow:hidden;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+
+}
+
+.faq-question{
+
+    width:100%;
+
+    background:#fff;
+
+    border:none;
+
+    padding:28px 30px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    cursor:pointer;
+
+    font-size:1.05rem;
+
+    font-weight:600;
+
+    color:var(--navy);
+
+}
+
+.faq-question i{
+
+    transition:.3s;
+
+}
+
+.faq-answer{
+
+    display:none;
+
+    padding:0 30px 30px;
+
+    background:#fff;
+
+}
+
+.faq-answer p{
+
+    color:#666;
+
+    line-height:1.8;
+
+}
+
+.faq-item.active .faq-answer{
+
+    display:block;
+
+}
+
+.faq-item.active .faq-question i{
+
+    transform:rotate(45deg);
+
+}

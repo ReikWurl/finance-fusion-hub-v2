@@ -1,0 +1,117 @@
+/*==================================================
+FEATURED INSURANCE
+==================================================*/
+
+.featured-insurance{
+
+    background:#ffffff;
+
+}
+
+.insurance-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:40px;
+
+}
+
+.insurance-card{
+
+    border:1px solid rgba(7,26,82,.06);
+
+}
+
+.insurance-card{
+
+    background:#fff;
+
+    border-radius:24px;
+
+    overflow:hidden;
+
+    box-shadow:var(--shadow);
+
+    transition:var(--transition);
+
+}
+
+.insurance-card:hover{
+
+    transform:translateY(-10px) scale(1.02);
+
+}
+.insurance-image{
+
+    height: 200px;;
+
+    overflow:hidden;
+
+}
+
+.insurance-image img{
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:cover;
+
+    transition:.5s;
+
+}
+
+.insurance-card:hover img{
+
+    transform:scale(1.08);
+
+}
+
+
+.insurance-content{
+
+    padding: 45px;
+
+}
+
+.insurance-content h3{
+
+    margin-bottom:15px;
+
+}
+
+.insurance-content p{
+
+    margin-bottom:25px;
+
+}
+
+.insurance-content ul{
+
+    margin-bottom:30px;
+
+}
+
+.insurance-content li i{
+
+    color:var(--emerald);
+
+}
+
+.insurance-content li i{
+
+    color:var(--green);
+
+}
+
+@media(max-width:992px){
+
+.insurance-grid{
+
+grid-template-columns:1fr;
+
+}
+
+}

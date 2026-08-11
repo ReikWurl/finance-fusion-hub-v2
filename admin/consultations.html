@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Consultation Requests | Finance Fusion Hub</title>
+
+    <meta name="description"
+          content="Finance Fusion Hub consultation management dashboard.">
+
+
+    <!-- Google Font -->
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+
+    <!-- Admin CSS -->
+    <link rel="stylesheet"
+          href="admin.css">
+
+    <link rel="stylesheet"
+          href="consultation.css">
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         HEADER
+    ====================================================== -->
+
+    <header class="admin-header">
+
+        <div class="admin-container admin-header-inner">
+
+            <div class="admin-brand">
+
+                <img src="../images/logo/Logo.png"
+                     alt="Finance Fusion Hub">
+
+                <div>
+
+                    <h1>
+                        Finance Fusion Hub
+                    </h1>
+
+                    <span>
+                        Administration Dashboard
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <button type="button" id="logoutBtn" class="admin-back admin-logout"><i class="fas fa-right-from-bracket"></i><span>Sign Out</span></button>
+
+            <a href="../index.html"
+               class="admin-back">
+
+                <i class="fas fa-arrow-left"></i>
+
+                <span>
+                    Back to Website
+                </span>
+
+            </a>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =====================================================
+         MAIN
+    ====================================================== -->
+
+    <main class="admin-main">
+
+        <div class="admin-container">
+
+
+            <!-- PAGE HEADER -->
+
+            <div class="admin-page-header">
+
+                <div>
+
+                    <span class="section-tag">
+                        Consultation Management
+                    </span>
+
+                    <h2>
+                        Consultation Requests
+                    </h2>
+
+                    <p>
+                        View and manage consultation requests submitted through the website.
+                    </p>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    id="refreshBtn"
+                    class="btn btn-primary">
+
+                    <i class="fas fa-rotate"></i>
+
+                    Refresh Requests
+
+                </button>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 STATISTICS
+            ================================================== -->
+
+            <section class="admin-stats">
+
+
+                <div class="admin-stat-card">
+
+                    <div class="admin-stat-icon">
+
+                        <i class="fas fa-users"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Total Consultations
+                        </span>
+
+                        <strong id="totalConsultations">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="admin-stat-card">
+
+                    <div class="admin-stat-icon">
+
+                        <i class="fas fa-calendar-day"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Today's Requests
+                        </span>
+
+                        <strong id="todayConsultations">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="admin-stat-card">
+
+                    <div class="admin-stat-icon">
+
+                        <i class="fas fa-chart-line"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Services Requested
+                        </span>
+
+                        <strong id="serviceCount">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================================
+                 CONSULTATIONS
+            ================================================== -->
+
+            <section class="admin-card">
+
+
+                <div class="admin-card-header">
+
+                    <div>
+
+                        <h3>
+                            Recent Consultation Requests
+                        </h3>
+
+                        <p>
+                            Client requests submitted through the website.
+                        </p>
+
+                    </div>
+
+
+                    <div class="admin-search">
+
+                        <i class="fas fa-search"></i>
+
+                        <input
+                            type="search"
+                            id="searchInput"
+                            placeholder="Search clients, email or service..."
+                            autocomplete="off">
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- TABLE -->
+
+                <div class="table-wrapper">
+
+                    <table class="admin-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    Client
+                                </th>
+
+                                <th>
+                                    Contact
+                                </th>
+
+                                <th>
+                                    Service
+                                </th>
+
+                                <th>
+                                    Preferred Date
+                                </th>
+
+                                <th>
+                                    Preferred Time
+                                </th>
+
+                                <th>
+                                    Message
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="consultationsTableBody">
+
+                            <tr>
+
+                                <td
+                                    colspan="6"
+                                    class="loading-cell">
+
+                                    <i class="fas fa-spinner fa-spin"></i>
+
+                                    Loading consultation requests...
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+
+    <!-- =====================================================
+         MESSAGE MODAL
+    ====================================================== -->
+
+    <div
+        class="admin-modal"
+        id="messageModal"
+        hidden>
+
+        <div class="admin-modal-content">
+
+            <button
+                type="button"
+                class="admin-modal-close"
+                id="closeMessageModal">
+
+                <i class="fas fa-times"></i>
+
+            </button>
+
+
+            <div class="admin-modal-icon">
+
+                <i class="fas fa-comment-dots"></i>
+
+            </div>
+
+
+            <h3>
+                Client Message
+            </h3>
+
+
+            <p id="modalClientName">
+                Client
+            </p>
+
+
+            <div
+                class="admin-modal-message"
+                id="modalMessage">
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         IMPORTANT:
+         LOAD SUPABASE FIRST
+    ====================================================== -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+
+    <!-- Our JavaScript -->
+    <script src="auth.js"></script>
+<script src="consultations.js"></script>
+
+</body>
+
+</html>

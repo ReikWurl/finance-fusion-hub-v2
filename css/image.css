@@ -1,0 +1,79 @@
+/*==================================================
+IMAGE COMPONENT
+==================================================*/
+
+.image-box{
+
+    position:relative;
+
+    overflow:hidden;
+
+    border-radius:24px;
+
+    box-shadow:var(--shadow);
+
+}
+
+.image-box img{
+
+    width:100%;
+
+    display:block;
+
+    transition:transform .5s ease;
+
+}
+
+.image-box:hover img{
+
+    transform:scale(1.05);
+
+}
+.image-box::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:linear-gradient(
+        to top,
+        rgba(7,26,82,.25),
+        transparent
+    );
+
+    opacity:0;
+
+    transition:.35s;
+
+}
+
+.image-box:hover::after{
+
+    opacity:1;
+
+}
+/*==================================================
+IMAGE HOVER
+==================================================*/
+
+.image-box{
+
+    overflow:hidden;
+
+    border-radius:24px;
+
+}
+
+.image-box img{
+
+    transition:transform .6s ease;
+
+}
+
+.image-box:hover img{
+
+    transform:scale(1.05);
+
+}
