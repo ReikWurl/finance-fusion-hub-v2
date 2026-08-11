@@ -1,290 +1,768 @@
-/*==================================================
-HEADER
-==================================================*/
+/* =========================================================
+   FINANCE FUSION HUB
+   GLOBAL HEADER & NAVIGATION
+   ========================================================= */
 
-.header{
 
-    position:fixed;
+/* =========================================================
+   HEADER
+   ========================================================= */
 
-    top:0;
-    left:0;
+.header {
+    position: fixed;
 
-    width:100%;
+    top: 0;
+    left: 0;
 
-    z-index:1000;
+    width: 100%;
 
-    background:rgba(7,26,82,.95);
+    z-index: var(--z-sticky);
 
-    backdrop-filter:blur(18px);
+    background: rgba(7, 26, 82, 0.95);
 
-    border-bottom:1px solid rgba(255,255,255,.08);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
 
-    transition:all .35s ease;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 
-}
-.header.scrolled{
-
-    background:rgba(7,26,82,.98);
-
-    box-shadow:0 10px 30px rgba(0,0,0,.10);
-
-}
-
-.header.scrolled .navbar{
-
-    height:78px;
-
+    transition:
+        background var(--transition),
+        box-shadow var(--transition);
 }
 
-.header.scrolled .logo img{
 
-    height:54px;
+/* =========================================================
+   SCROLLED HEADER
+   ========================================================= */
 
+.header.scrolled {
+    background: rgba(7, 26, 82, 0.98);
+
+    box-shadow:
+        0 10px 30px rgba(7, 26, 82, 0.12);
 }
 
-/*==================================================
-NAVBAR
-==================================================*/
 
-.navbar{
+/* =========================================================
+   NAVBAR
+   ========================================================= */
 
-    height:90px;
+.navbar {
+    position: relative;
 
-    display:flex;
+    min-height: 90px;
 
-    justify-content:space-between;
+    display: flex;
 
-    align-items:center;
+    align-items: center;
 
-    transition:.35s ease;
+    justify-content: space-between;
 
+    gap: 30px;
+
+    transition:
+        min-height var(--transition);
 }
 
-/*==================================================
-LOGO
-==================================================*/
 
-.logo img{
+/* =========================================================
+   SCROLLED NAVBAR
+   ========================================================= */
 
-    height:62px;
-
-    transition:.35s ease;
-
+.header.scrolled .navbar {
+    min-height: 78px;
 }
 
-.logo:hover img{
 
-    transform:scale(1.05);
+/* =========================================================
+   LOGO
+   ========================================================= */
 
+.logo {
+    display: flex;
+
+    align-items: center;
+
+    flex-shrink: 0;
 }
 
-/*==================================================
-NAVIGATION
-==================================================*/
 
-.nav-links{
+.logo img {
+    display: block;
 
-    display:flex;
+    width: auto;
 
-    align-items:center;
+    height: 62px;
 
-    gap:40px;
+    object-fit: contain;
 
+    transition:
+        height var(--transition),
+        transform var(--transition);
 }
 
-.nav-links li{
 
-    position:relative;
-
+.logo:hover img {
+    transform: scale(1.04);
 }
 
-.nav-links a{
 
-    position:relative;
-
-    color:#fff;
-
-    font-weight:500;
-
-    font-size:15px;
-
-    transition:.35s ease;
-
-    padding:8px 0;
-
+.header.scrolled .logo img {
+    height: 54px;
 }
 
-.nav-links a:hover{
 
-    color:var(--gold);
+/* =========================================================
+   MAIN NAVIGATION
+   ========================================================= */
 
+.nav-links {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: flex-end;
+
+    gap: 32px;
+
+    margin-left: auto;
 }
-/*==================================================
-UNDERLINE ANIMATION
-==================================================*/
 
-.nav-links a::after{
 
-    content:"";
-
-    position:absolute;
-
-    left:50%;
-
-    bottom:0;
-
-    width:0;
-
-    height:2px;
-
-    background:var(--gold);
-
-    transition:.35s ease;
-
-    transform:translateX(-50%);
-
+.nav-links li {
+    position: relative;
 }
+
+
+/* =========================================================
+   NAVIGATION LINKS
+   ========================================================= */
+
+.nav-links a {
+    position: relative;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    color: var(--white);
+
+    font-size: 0.9375rem;
+
+    font-weight: var(--weight-medium);
+
+    line-height: 1.4;
+
+    padding: 10px 0;
+
+    transition:
+        color var(--transition-fast);
+}
+
+
+.nav-links a:hover {
+    color: var(--gold);
+}
+
+
+/* =========================================================
+   ACTIVE / HOVER UNDERLINE
+   ========================================================= */
+
+.nav-links a::after {
+    content: "";
+
+    position: absolute;
+
+    left: 50%;
+    bottom: 2px;
+
+    width: 0;
+    height: 2px;
+
+    background: var(--gold);
+
+    border-radius: var(--radius-pill);
+
+    transform: translateX(-50%);
+
+    transition:
+        width var(--transition);
+}
+
 
 .nav-links a:hover::after,
-
-.nav-links a.active::after{
-
-    width:100%;
-
-}
-
-.nav-links a.active{
-
-    color:var(--gold);
-
-}
-
-/*==================================================
-NAV BUTTON
-==================================================*/
-
-.nav-btn{
-
-    padding:14px 26px;
-
-}
-/*==================================================
-DROPDOWN
-==================================================*/
-
-.dropdown-menu{
-
-    position:absolute;
-
-    top:70px;
-
-    left:0;
-
-    width:270px;
-
-    background:#fff;
-
-    border-radius:18px;
-
-    overflow:hidden;
-
-    box-shadow:0 20px 50px rgba(0,0,0,.12);
-
-    opacity:0;
-
-    visibility:hidden;
-
-    transform:translateY(20px);
-
-    transition:.35s ease;
-
-}
-
-.dropdown:hover .dropdown-menu{
-
-    opacity:1;
-
-    visibility:visible;
-
-    transform:translateY(0);
-
-}
-
-.dropdown-menu a{
-
-    display:block;
-
-    padding:16px 22px;
-
-    color:var(--dark);
-
-    transition:.25s;
-
-}
-
-.dropdown-menu a:hover{
-
-    background:#f8fafc;
-
-    color:var(--green);
-
-    padding-left:28px;
-
-}
-/*==================================================
-MOBILE NAVIGATION
-==================================================*/
-
-.menu-toggle{
-
-    width:48px;
-
-    height:48px;
-
-    border-radius:12px;
-
-    border:none;
-
-    background:rgba(255,255,255,.08);
-
-    color:#fff;
-
-    cursor:pointer;
-
-    transition:.3s;
-
-}
-
-.menu-toggle:hover{
-
-    background:var(--gold);
-
-    color:var(--navy);
-
+.nav-links a.active::after {
+    width: 100%;
 }
 
 
-/*==================================================
-MOBILE NAV RESPONSIVE FIX
-==================================================*/
-@media (max-width: 900px){
-    .navbar{height:78px;}
-    .menu-toggle{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;flex:0 0 48px;}
-    .menu-toggle span{display:block;width:24px;height:2px;background:currentColor;border-radius:2px;transition:transform .25s ease,opacity .25s ease;}
-    .nav-links{position:absolute;top:100%;left:0;right:0;display:flex;flex-direction:column;align-items:stretch;gap:0;padding:12px 4%;background:rgba(7,26,82,.99);border-top:1px solid rgba(255,255,255,.08);box-shadow:0 18px 35px rgba(0,0,0,.18);opacity:0;visibility:hidden;transform:translateY(-10px);pointer-events:none;transition:opacity .25s ease,transform .25s ease,visibility .25s ease;max-height:calc(100vh - 78px);overflow:auto;}
-    .nav-links.active{opacity:1;visibility:visible;transform:translateY(0);pointer-events:auto;}
-    .nav-links li{width:100%;}
-    .nav-links > li > a{display:flex;align-items:center;justify-content:space-between;padding:14px 8px;width:100%;}
-    .desktop-consultation{display:none!important;}
-    .mobile-consultation{display:block;}
-    .mobile-consultation a{justify-content:center!important;margin:8px 0;}
-    .dropdown-menu{position:static;width:100%;max-height:0;opacity:1;visibility:visible;transform:none;overflow:hidden;background:rgba(255,255,255,.06);border-radius:10px;box-shadow:none;transition:max-height .3s ease;}
-    .dropdown:hover .dropdown-menu{max-height:0;transform:none;}
-    .dropdown.open > .dropdown-menu,.dropdown.active > .dropdown-menu{max-height:500px;}
-    .dropdown-menu a{color:#fff;padding:12px 18px;}
-    .dropdown-menu a:hover{background:rgba(255,255,255,.08);color:var(--gold);padding-left:22px;}
-    .nav-links a::after{display:none;}
+.nav-links a.active {
+    color: var(--gold);
 }
-@media (min-width:901px){
-    .menu-toggle,.mobile-consultation{display:none;}
+
+
+/* =========================================================
+   CONSULTATION NAVIGATION BUTTON
+   ========================================================= */
+
+.nav-btn {
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 12px 22px;
+
+    border-radius: var(--radius-pill);
+
+    font-weight: var(--weight-semibold);
+
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   DROPDOWN
+   ========================================================= */
+
+.dropdown {
+    position: relative;
+}
+
+
+/* =========================================================
+   DROPDOWN ARROW
+   ========================================================= */
+
+.dropdown > a::before {
+    content: "";
+
+    width: 7px;
+    height: 7px;
+
+    margin-left: 8px;
+
+    margin-top: -4px;
+
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+
+    transform: rotate(45deg);
+
+    transition: transform var(--transition-fast);
+
+    order: 2;
+}
+
+
+.dropdown:hover > a::before {
+    transform: rotate(225deg);
+
+    margin-top: 4px;
+}
+
+
+/* =========================================================
+   DROPDOWN MENU
+   ========================================================= */
+
+.dropdown-menu {
+    position: absolute;
+
+    top: calc(100% + 16px);
+
+    left: 50%;
+
+    width: 270px;
+
+    padding: 8px;
+
+    background: var(--white);
+
+    border: 1px solid rgba(7, 26, 82, 0.06);
+
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow-md);
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transform:
+        translate(-50%, 10px);
+
+    pointer-events: none;
+
+    transition:
+        opacity var(--transition),
+        visibility var(--transition),
+        transform var(--transition);
+}
+
+
+/* =========================================================
+   DROPDOWN DESKTOP HOVER
+   ========================================================= */
+
+.dropdown:hover .dropdown-menu,
+.dropdown:focus-within .dropdown-menu {
+    opacity: 1;
+
+    visibility: visible;
+
+    transform:
+        translate(-50%, 0);
+
+    pointer-events: auto;
+}
+
+
+/* =========================================================
+   DROPDOWN LINKS
+   ========================================================= */
+
+.dropdown-menu a {
+    display: flex;
+
+    align-items: center;
+
+    width: 100%;
+
+    padding: 13px 16px;
+
+    color: var(--dark);
+
+    font-size: 0.9rem;
+
+    border-radius: var(--radius-sm);
+
+    transition:
+        background var(--transition-fast),
+        color var(--transition-fast),
+        padding-left var(--transition-fast);
+}
+
+
+.dropdown-menu a:hover {
+    background: var(--green-light);
+
+    color: var(--green);
+
+    padding-left: 20px;
+}
+
+
+.dropdown-menu a::after {
+    display: none;
+}
+
+
+/* =========================================================
+   MOBILE MENU BUTTON
+   ========================================================= */
+
+.menu-toggle {
+    display: none;
+
+    width: 48px;
+    height: 48px;
+
+    flex: 0 0 48px;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-direction: column;
+
+    gap: 5px;
+
+    padding: 0;
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+
+    border-radius: var(--radius-md);
+
+    background: rgba(255, 255, 255, 0.08);
+
+    color: var(--white);
+
+    cursor: pointer;
+
+    transition:
+        background var(--transition-fast),
+        color var(--transition-fast),
+        border-color var(--transition-fast);
+}
+
+
+.menu-toggle span {
+    display: block;
+
+    width: 24px;
+    height: 2px;
+
+    background: currentColor;
+
+    border-radius: var(--radius-pill);
+
+    transition:
+        transform var(--transition-fast),
+        opacity var(--transition-fast);
+}
+
+
+.menu-toggle:hover {
+    background: var(--gold);
+
+    border-color: var(--gold);
+
+    color: var(--navy);
+}
+
+
+/* =========================================================
+   MOBILE CONSULTATION
+   ========================================================= */
+
+.mobile-consultation {
+    display: none;
+}
+
+
+/* =========================================================
+   DESKTOP CONSULTATION
+   ========================================================= */
+
+.desktop-consultation {
+    display: list-item;
+}
+
+
+/* =========================================================
+   MOBILE NAVIGATION
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+    .header {
+        background: rgba(7, 26, 82, 0.98);
+    }
+
+
+    .navbar {
+        min-height: 78px;
+
+        gap: 15px;
+    }
+
+
+    .header.scrolled .navbar {
+        min-height: 72px;
+    }
+
+
+    /* -----------------------------------------
+       MOBILE LOGO
+       ----------------------------------------- */
+
+    .logo img {
+        height: 54px;
+    }
+
+
+    .header.scrolled .logo img {
+        height: 50px;
+    }
+
+
+    /* -----------------------------------------
+       MENU BUTTON
+       ----------------------------------------- */
+
+    .menu-toggle {
+        display: flex;
+    }
+
+
+    /* -----------------------------------------
+       NAVIGATION PANEL
+       ----------------------------------------- */
+
+    .nav-links {
+        position: absolute;
+
+        top: 100%;
+
+        left: 0;
+        right: 0;
+
+        display: flex;
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+        justify-content: flex-start;
+
+        gap: 0;
+
+        margin: 0;
+
+        padding: 12px 4% 20px;
+
+        max-height:
+            calc(100vh - 78px);
+
+        overflow-y: auto;
+
+        background: rgba(7, 26, 82, 0.99);
+
+        border-top:
+            1px solid rgba(255, 255, 255, 0.08);
+
+        box-shadow:
+            0 20px 40px rgba(0, 0, 0, 0.20);
+
+        opacity: 0;
+
+        visibility: hidden;
+
+        transform: translateY(-10px);
+
+        pointer-events: none;
+
+        transition:
+            opacity var(--transition-fast),
+            visibility var(--transition-fast),
+            transform var(--transition-fast);
+    }
+
+
+    /* -----------------------------------------
+       OPEN NAVIGATION
+       ----------------------------------------- */
+
+    .nav-links.active {
+        opacity: 1;
+
+        visibility: visible;
+
+        transform: translateY(0);
+
+        pointer-events: auto;
+    }
+
+
+    /* -----------------------------------------
+       NAV ITEMS
+       ----------------------------------------- */
+
+    .nav-links > li {
+        width: 100%;
+    }
+
+
+    .nav-links > li > a {
+        display: flex;
+
+        align-items: center;
+
+        justify-content: space-between;
+
+        width: 100%;
+
+        padding: 15px 8px;
+
+        color: var(--white);
+
+        border-bottom:
+            1px solid rgba(255, 255, 255, 0.06);
+    }
+
+
+    .nav-links > li > a:hover,
+    .nav-links > li > a.active {
+        color: var(--gold);
+    }
+
+
+    .nav-links a::after {
+        display: none;
+    }
+
+
+    /* -----------------------------------------
+       DROPDOWN ARROW
+       ----------------------------------------- */
+
+    .dropdown > a::before {
+        margin-left: auto;
+
+        margin-right: 4px;
+    }
+
+
+    /* -----------------------------------------
+       MOBILE DROPDOWN
+       ----------------------------------------- */
+
+    .dropdown-menu {
+        position: static;
+
+        width: 100%;
+
+        max-height: 0;
+
+        margin: 0;
+
+        padding: 0;
+
+        overflow: hidden;
+
+        background: rgba(255, 255, 255, 0.06);
+
+        border: 0;
+
+        border-radius: var(--radius-md);
+
+        box-shadow: none;
+
+        opacity: 1;
+
+        visibility: visible;
+
+        transform: none;
+
+        pointer-events: auto;
+
+        transition:
+            max-height var(--transition);
+    }
+
+
+    /* Disable desktop hover behavior on mobile */
+
+    .dropdown:hover .dropdown-menu {
+        max-height: 0;
+
+        transform: none;
+    }
+
+
+    /* Open state controlled by JS */
+
+    .dropdown.open .dropdown-menu,
+    .dropdown.active .dropdown-menu {
+        max-height: 600px;
+
+        margin-bottom: 8px;
+    }
+
+
+    /* -----------------------------------------
+       MOBILE DROPDOWN LINKS
+       ----------------------------------------- */
+
+    .dropdown-menu a {
+        display: flex;
+
+        width: 100%;
+
+        padding: 12px 18px;
+
+        color: var(--white);
+
+        border-radius: 0;
+    }
+
+
+    .dropdown-menu a:hover {
+        padding-left: 22px;
+
+        background:
+            rgba(255, 255, 255, 0.08);
+
+        color: var(--gold);
+    }
+
+
+    /* -----------------------------------------
+       CONSULTATION BUTTON
+       ----------------------------------------- */
+
+    .desktop-consultation {
+        display: none !important;
+    }
+
+
+    .mobile-consultation {
+        display: block;
+    }
+
+
+    .mobile-consultation a {
+        justify-content: center;
+
+        margin-top: 10px;
+
+        padding: 14px 20px;
+
+        border-radius: var(--radius-pill);
+
+        background: var(--gold);
+
+        color: var(--navy);
+
+        font-weight: var(--weight-bold);
+    }
+
+
+    .mobile-consultation a:hover {
+        background: var(--gold-dark);
+
+        color: var(--navy);
+    }
+
+}
+
+
+/* =========================================================
+   SMALL MOBILE DEVICES
+   ========================================================= */
+
+@media (max-width: 480px) {
+
+    .navbar {
+        min-height: 72px;
+    }
+
+
+    .logo img {
+        height: 48px;
+    }
+
+
+    .header.scrolled .logo img {
+        height: 46px;
+    }
+
+
+    .menu-toggle {
+        width: 44px;
+        height: 44px;
+
+        flex-basis: 44px;
+    }
+
+
+    .nav-links {
+        max-height: calc(100vh - 72px);
+
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
 }
